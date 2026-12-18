@@ -4,14 +4,16 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node index.js"
+    "start": "node --env-file-if-exists=.env index.js"
   },
   "keywords": [],
   "author": "Emanuele Favero",
   "license": "MIT",
   "description": "",
   "dependencies": {
-    "dotenv": "^16.4.5",
-    "mongoose": "^8.5.2"
+    "mongodb": "^7.10.1"
+  },
+  "engines": {
+    "node": ">=22.9.0"
   }
 }

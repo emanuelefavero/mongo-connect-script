@@ -1,17 +1,13 @@
 # MongoDB Connect Script
 
-This Node.js script is used to establish a connection to a MongoDB database. It can be useful to prevent the database from pausing due to inactivity.
+Connects to MongoDB, lists the collections in the database, and closes the connection. You can run it periodically to keep the database active.
 
-## Installation
+## Setup
 
-1. Clone the repository
-2. Run `npm install` to install the dependencies
-3. Create a `.env` file in the root directory and add the following environment variables:
-   - `MONGO_URI`: The URI of the MongoDB database
-4. Run `npm start` to start the script
-5. The script will connect to the database thus preventing it from pausing due to inactivity
-
-> Tip: You could add this script to a cron job or a scheduled task to run it at regular intervals
+1. Use Node.js 22.9.0 or later.
+2. Run `npm install`.
+3. Set `MONGO_URI` in a private `.env` file in the project root or export it in your environment.
+4. Run `npm start`.
 
 ## License
 

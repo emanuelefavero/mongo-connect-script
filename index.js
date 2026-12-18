@@ -1,35 +1,29 @@
-import 'dotenv/config' // load .env file
-import mongoose from 'mongoose'
+import { MongoClient } from 'mongodb';
 
-const MONGO_URI = process.env.MONGO_URI
+const uri = process.env.MONGO_URI;
 
-async function connectToMongo() {
-  try {
-    console.log('Connecting to MongoDB...')
-    await mongoose.connect(MONGO_URI)
-
-    // List all collections in the database
-    const collections = await mongoose.connection.db.listCollections().toArray()
-    console.log('Successfully connected to MongoDB')
-    console.log('Database contains', collections.length, 'collections:')
-    console.log(collections.map((c) => c.name))
-
-    // * Perform additional read/write operations here
-    // Example: Get all posts from the "posts" collection
-    // const posts = await mongoose.connection.db
-    //   .collection('posts')
-    //   .find()
-    //   .toArray()
-    // console.log(
-    //   'Posts:',
-    //   posts.map((p) => p.content)
-    // )
-
-    // Close the connection
-    await mongoose.connection.close()
-  } catch (error) {
-    console.error('Error connecting to MongoDB:', error)
-  }
+if (!uri) {
+  console.error('Set MONGO_URI in .env or in the environment.');
+  process.exit(1);
 }
 
-connectToMongo()
+let client;
+
+try {
+  console.log('Connecting to MongoDB...');
+  client = new MongoClient(uri);
+
+  const collections = await client
+    .db()
+    .listCollections({}, { nameOnly: true })
+    .toArray();
+
+  console.log('Successfully connected to MongoDB');
+  console.log('Database contains', collections.length, 'collections:');
+  console.log(collections.map(({ name }) => name));
+} catch (error) {
+  console.error('MongoDB connection or collection listing failed:', error.name);
+  process.exitCode = 1;
+} finally {
+  await client?.close();
+}
